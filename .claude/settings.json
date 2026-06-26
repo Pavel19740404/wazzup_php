@@ -1,0 +1,34 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Контекст проекта: прочитай AGENTS.md, docs/PROJECT_CONTEXT.md и последний файл в logs/sessions/ перед любыми изменениями. Помни: API_KEY и WEBHOOK_SECRET захардкожены в коде — никогда не выводи их значения.'"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'ВНИМАНИЕ: контекст сейчас будет сжат. Если есть несохранённый прогресс или решения — обнови logs/sessions/ и docs/ ПРЯМО СЕЙЧАС, прежде чем продолжить.'"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Сессия завершается. Если ещё не сохранил — запусти /end-session, чтобы обновить session log, CHANGELOG и RECOVERY.'"
+          }
+        ]
+      }
+    ]
+  }
+}
